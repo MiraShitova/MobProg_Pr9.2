@@ -64,7 +64,7 @@ class DatabaseHelper {
     await db.execute('CREATE INDEX idx_tags_name ON tags(name)');
   }
 
-  // Entry CRUD
+
   Future<int> insertEntry(JournalEntry entry) async {
     final db = await database;
     int entryId = -1;
@@ -104,7 +104,7 @@ class DatabaseHelper {
 
     List<String> conditions = [searchQuery, moodQuery, tagQuery].where((c) => c.isNotEmpty).toList();
     if (conditions.isNotEmpty) {
-      // CORRECTED LINE: Removed the extra "WHERE"
+
       whereClause = conditions.join(' AND ');
     }
 
@@ -147,7 +147,7 @@ class DatabaseHelper {
     return await db.delete('journal_entries', where: 'id = ?', whereArgs: [id]);
   }
 
-  // Tag CRUD & related
+
   Future<List<Tag>> getTagsForEntry(int entryId) async {
       final db = await database;
       final List<Map<String, dynamic>> maps = await db.rawQuery('''
@@ -188,7 +188,7 @@ class DatabaseHelper {
       return await db.delete('tags', where: 'id = ?', whereArgs: [id]);
   }
   
-  // Statistics
+
   Future<Map<String, int>> getMoodBreakdown() async {
     final db = await database;
     final List<Map<String, dynamic>> result = await db.rawQuery(

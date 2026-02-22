@@ -45,7 +45,7 @@ class JournalEntryCard extends StatelessWidget {
           style: const TextStyle(fontSize: 24),
         ),
         trailing: entry.isFavorite ? const Icon(Icons.star, color: Colors.amber) : null,
-        isThreeLine: entry.tags.isNotEmpty, // Allow more space for tags
+        isThreeLine: entry.tags.isNotEmpty,
       ),
     );
   }

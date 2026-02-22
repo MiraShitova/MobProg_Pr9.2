@@ -20,13 +20,11 @@ class _TimelineScreenState extends State<TimelineScreen> {
   @override
   void initState() {
     super.initState();
-    // Listen to changes in the search field
     _searchController.addListener(_onSearchChanged);
     _loadEntries();
   }
 
   void _onSearchChanged() {
-    // When the user types, update the search query and reload the entries
     if (_searchController.text != _searchQuery) {
       setState(() {
         _searchQuery = _searchController.text;
@@ -36,7 +34,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
   }
 
   void _loadEntries() {
-    // Pass the search query to the database helper
     _entriesFuture = dbHelper.getEntries(query: _searchQuery);
   }
 
@@ -54,7 +51,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
         builder: (context) => EntryFormScreen(entry: entry),
       ),
     );
-    // Reload entries after returning from the form
     setState(() {
       _loadEntries();
     });
@@ -68,7 +64,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
       ),
       body: Column(
         children: [
-          // --- This is the Search Field ---
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: TextField(
@@ -79,7 +74,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8.0),
                 ),
-                // Add a clear button to the search field
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear),
@@ -91,7 +85,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
               ),
             ),
           ),
-          // --- End of Search Field ---
           Expanded(
             child: FutureBuilder<List<JournalEntry>>(
               future: _entriesFuture,

@@ -17,7 +17,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _titleController;
   late TextEditingController _contentController;
-  final _tagController = TextEditingController(); // Controller for tag input
+  final _tagController = TextEditingController();
 
   String _selectedMood = '😊';
   List<Tag> _selectedTags = [];
@@ -32,7 +32,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
     _contentController = TextEditingController(text: widget.entry?.content);
     if (widget.entry != null) {
       _selectedMood = widget.entry!.mood;
-      _selectedTags = List.from(widget.entry!.tags); // Create a mutable copy
+      _selectedTags = List.from(widget.entry!.tags);
       _wordCount = widget.entry!.wordCount;
     }
     _contentController.addListener(_updateWordCount);
@@ -55,7 +55,6 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
   void _addTag(String tagName) {
     if (tagName.isNotEmpty && !_selectedTags.any((tag) => tag.name == tagName)) {
       setState(() {
-        // Correctly generate a random color
         final randomColor = Colors.primaries[Random().nextInt(Colors.primaries.length)];
         final newTag = Tag(
           name: tagName,
@@ -85,7 +84,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
         createdAt: widget.entry?.createdAt ?? now,
         updatedAt: now,
         wordCount: _wordCount,
-        tags: _selectedTags, // Use the user-selected tags
+        tags: _selectedTags,
       );
 
       if (widget.entry == null) {
@@ -156,7 +155,7 @@ class _EntryFormScreenState extends State<EntryFormScreen> {
                       onPressed: () => _addTag(_tagController.text),
                     ),
                   ),
-                  onSubmitted: _addTag, // Add tag when enter is pressed
+                  onSubmitted: _addTag,
                 ),
               ],
             ),
